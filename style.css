@@ -1,0 +1,314 @@
+/* GRAVITY FREE — mobile-first digital business card */
+
+:root {
+  --bg: #000000;
+  --surface: #101318;
+  --surface-elevated: #161c24;
+  --text: #f4f4f5;
+  --text-muted: #8b9cb3;
+  --accent: #3b82f6;
+  --accent-deep: #1d4ed8;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --border: rgba(148, 163, 184, 0.12);
+  --shadow: 0 8px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --space: clamp(1rem, 4vw, 1.5rem);
+  --max-w: 420px;
+  --font: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Montserrat", "Noto Sans KR", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse 100% 70% at 50% -30%, rgba(29, 78, 216, 0.22), transparent 55%),
+    radial-gradient(ellipse 80% 50% at 100% 100%, rgba(59, 130, 246, 0.08), transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(var(--space), env(safe-area-inset-top)) var(--space) max(var(--space), env(safe-area-inset-bottom));
+}
+
+.card {
+  width: 100%;
+  max-width: var(--max-w);
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card__brand {
+  background: #000000;
+  padding: 1.125rem 1.25rem 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.card__logo {
+  width: 100%;
+  max-width: min(300px, 88vw);
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.card__body {
+  padding: calc(var(--space) + 0.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-elevated) 100%);
+}
+
+.card__header {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  gap: 0;
+  padding-bottom: 0.25rem;
+}
+
+.card__intro {
+  min-width: 0;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 5vw, 1.85rem);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.title {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+
+.intro {
+  margin: 0.75rem 0 0;
+}
+
+.intro__lead {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.intro__list {
+  margin: 0.5rem 0 0;
+  padding: 0 0 0 1.15rem;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.intro__list li {
+  margin: 0.35rem 0 0;
+  padding-left: 0.2rem;
+}
+
+.intro__list li:first-child {
+  margin-top: 0;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.section__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.contact-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  border: 1px solid rgba(59, 130, 246, 0.22);
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .contact-link:hover {
+    background: rgba(59, 130, 246, 0.22);
+    border-color: rgba(96, 165, 250, 0.35);
+  }
+}
+
+.contact-link:active {
+  transform: scale(0.98);
+}
+
+.contact-link__label {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.contact-link__value {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  word-break: break-all;
+}
+
+.sns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+
+.sns__btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  min-height: 48px;
+  padding: 0.625rem 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--text);
+  text-decoration: none;
+  text-align: center;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sns__btn--full {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+}
+
+.sns__btn-main {
+  font-weight: 700;
+}
+
+.sns__btn-sub {
+  font-family: var(--font);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-style: normal;
+  color: var(--text-muted);
+}
+
+@media (hover: hover) {
+  .sns__btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .sns__btn:hover .sns__btn-sub {
+    color: var(--accent);
+  }
+}
+
+.sns__btn:active {
+  transform: scale(0.98);
+}
+
+.card__footer {
+  margin-top: 0.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.footer-note {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #e8ecf0;
+    --surface: #ffffff;
+    --surface-elevated: #f4f6f9;
+    --text: #0f1419;
+    --text-muted: #5c6b7a;
+    --accent: #1d4ed8;
+    --accent-deep: #1e3a8a;
+    --accent-soft: rgba(29, 78, 216, 0.1);
+    --border: rgba(15, 20, 25, 0.1);
+    --shadow: 0 8px 32px rgba(15, 20, 25, 0.1), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+  }
+
+  body {
+    background-image:
+      radial-gradient(ellipse 100% 70% at 50% -20%, rgba(29, 78, 216, 0.12), transparent 50%),
+      radial-gradient(ellipse 80% 50% at 100% 100%, rgba(15, 20, 25, 0.04), transparent);
+  }
+
+  .sns__btn {
+    background: var(--surface-elevated);
+  }
+}
